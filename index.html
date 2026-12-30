@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="description" content="A simple vibration meter: lay the phone on something and see how strongly and how fast it shakes. Offline and private.">
+<title>Vibe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="home" class="view">
+  <header class="topbar">
+    <h1>Vibe</h1>
+    <button class="icon-btn" id="menu-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <section id="intro" class="intro">
+    <img src="icons/icon.svg" alt="" width="88" height="88">
+    <p id="intro-text"></p>
+    <p id="intro-sensor" class="small"></p>
+  </section>
+  <section id="count" class="intro" hidden>
+    <p id="count-text"></p>
+    <div id="count-num" class="count-num"></div>
+    <p id="count-hands"></p>
+  </section>
+  <section id="meter" class="meter" hidden>
+    <div class="reading">
+      <div id="status" class="status"></div>
+      <div id="word" class="big"></div>
+      <div id="amount" class="amount"></div>
+      <div id="approx" class="small"></div>
+    </div>
+    <div>
+      <p id="caption" class="small caption"></p>
+      <canvas id="graph" role="img"></canvas>
+    </div>
+    <div class="boxes">
+      <div><span id="l-rhythm"></span><b id="rhythm"></b></div>
+      <div><span id="l-turns"></span><b id="turns"></b></div>
+    </div>
+    <p id="cut-note" class="small cut-note" hidden></p>
+  </section>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div class="actions">
+    <button id="left" class="pill" hidden></button>
+    <button id="right" class="pill full"></button>
+  </div>
+</main>
+<div id="menu" class="view" hidden></div>
+<dialog id="save-box" aria-labelledby="save-title">
+  <form id="save-form" autocomplete="off">
+    <div class="sheet-bar">
+      <button type="button" id="save-cancel" class="plain"></button>
+      <h2 id="save-title"></h2>
+      <button type="submit" id="save-ok" class="save-pill"></button>
+    </div>
+    <label class="field"><span id="name-label"></span><input id="name" type="text" maxlength="40"></label>
+    <p id="save-note" class="small"></p>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="lang.js"></script>
+<script src="shake.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
